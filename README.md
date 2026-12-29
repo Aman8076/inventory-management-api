@@ -1,23 +1,25 @@
-# SWYNEX Inventory API
+# Inventory Management REST API
 
 ## Project Overview
 
-This project is a simulated Inventory Management REST API built using Node.js and Express.js.
+A simulated Inventory Management REST API built using Node.js and Express.js.
 
-It reads and manages inventory records using a CSV file.
+The API reads and manages stock records using a CSV file. This project uses fictional practice data for backend development and API testing.
 
 ## Technologies Used
 
 - Node.js
 - Express.js
 - JavaScript
+- Express.js REST API
 - CSV file storage
 - Thunder Client
+- Git and GitHub
 
 ## Project Structure
 
 ```text
-swynex-inventory-api/
+inventory-management-api/
 ├── data/
 │   ├── original/
 │   │   └── practice-data.csv
@@ -27,49 +29,56 @@ swynex-inventory-api/
 │   └── api-contract.md
 ├── tests/
 │   └── validation-test-cases.md
+├── evidence/
+│   ├── 01-get-all-stocks.png
+│   ├── 02-post-create-stock.png
+│   ├── 03-patch-update-stock.png
+│   ├── 04-delete-stock.png
+│   └── 05-validation-error.png
 ├── server.js
 ├── package.json
+├── package-lock.json
+├── .gitignore
 └── README.md
 ```
 
 ## Setup Instructions
 
 1. Install Node.js.
-2. Open the project folder in VS Code.
-3. Install dependencies:
+2. Clone or download this repository.
+3. Open the project folder in VS Code.
+4. Install dependencies:
 
 ```bash
 npm install
 ```
 
-4. Start the server:
+5. Start the server:
 
 ```bash
 node server.js
 ```
 
-5. Server runs at:
+6. Open:
 
-```text
-http://localhost:3000
-```
+`http://localhost:3000`
 
 ## API Endpoints
 
-| Method | Endpoint                | Description          |
-| ------ | ----------------------- | -------------------- |
-| GET    | /api/stocks             | Retrieve all stocks  |
-| GET    | /api/stocks?sku=SKU-001 | Filter stocks by SKU |
-| POST   | /api/stocks             | Create a new stock   |
-| PATCH  | /api/stocks/:stockId    | Update a stock       |
-| DELETE | /api/stocks/:stockId    | Delete a stock       |
+| Method | Endpoint                  | Description           | Success Status |
+| ------ | ------------------------- | --------------------- | -------------- |
+| GET    | `/api/stocks`             | Retrieve all stocks   | 200            |
+| GET    | `/api/stocks?sku=SKU-001` | Filter stocks by SKU  | 200            |
+| POST   | `/api/stocks`             | Create a stock record | 201            |
+| PATCH  | `/api/stocks/:stockId`    | Update a stock record | 200            |
+| DELETE | `/api/stocks/:stockId`    | Delete a stock record | 200            |
 
 ## HTTP Status Codes
 
 - 200: Successful request
-- 201: Stock created
-- 400: Validation error
-- 404: Stock not found
+- 201: Resource created
+- 400: Invalid request or validation error
+- 404: Stock record not found
 - 500: Internal server error
 
 ## Validation Rules
@@ -77,29 +86,33 @@ http://localhost:3000
 - SKU and name are required.
 - Quantity must be a non-negative integer.
 - Reorder level must be a non-negative integer.
-- Role must be owner, requester, or agent.
-- PATCH requires valid update fields.
+- Role must be `owner`, `requester`, or `agent`.
+- PATCH requests must contain valid update fields.
 
-## Data Storage
+## Data Storage and Workflow
 
-The project uses a working CSV file:
+- The supplied original CSV is preserved in `data/original/`.
+- A separate working copy is maintained in `data/working/`.
+- The API reads and modifies the working CSV.
+- Synthetic test records are used for API testing.
+- Generated `stockId` values identify individual records because SKU values may repeat.
 
-`data/working/practice-data.csv`
+## Testing and Evidence
 
-The original dataset is preserved separately in:
+API requests and validation cases were tested using Thunder Client.
 
-`data/original/practice-data.csv`
-
-## Testing
-
-API endpoints and validation cases were tested using Thunder Client.
-
-See `tests/validation-test-cases.md` for test results.
+- Test report: `tests/validation-test-cases.md`
+- API contract: `docs/api-contract.md`
+- Screenshots: `evidence/`
 
 ## Assumptions and Limitations
 
-- This is a simulated project using synthetic practice data.
-- CSV is used instead of a database.
+- This is a simulated project using fictional practice data.
+- CSV is used for storage instead of a database.
 - Data is stored locally.
-- Authentication and authorization are not implemented yet.
-- The API is intended for local practice, not production use.
+- Authentication and authorization are not included in this Task 1 implementation.
+- The application is intended for local practice, not production use.
+
+## Repository
+
+GitHub: https://github.com/Aman8076/inventory-management-api

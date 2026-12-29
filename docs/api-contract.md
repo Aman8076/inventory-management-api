@@ -246,14 +246,24 @@ Optional update fields:
 
 ## 11. Validation Results
 
-Actual observed results will be recorded after executing the test cases.
+The following validation cases were executed using Thunder Client.
 
-| Test Case            | Expected Result | Observed Result | Evidence |
-| -------------------- | --------------- | --------------- | -------- |
-| Valid stock creation | 201 Created     | Pending testing | Pending  |
-| Missing name         | 400 Bad Request | Pending testing | Pending  |
-| Negative quantity    | 400 Bad Request | Pending testing | Pending  |
-| Non-existing stockId | 404 Not Found   | Pending testing | Pending  |
+| Test Case             | Expected Result | Observed Result                                                | Status |
+| --------------------- | --------------- | -------------------------------------------------------------- | ------ |
+| Valid stock creation  | 201 Created     | 201 Created - Stock created successfully                       | Passed |
+| Missing required name | 400 Bad Request | 400 - All fields are required                                  | Passed |
+| Negative quantity     | 400 Bad Request | 400 - Quantity and reorder_level must be non-negative integers | Passed |
+| Non-existing stockId  | 404 Not Found   | 404 - Stock not found                                          | Passed |
+| Invalid role          | 400 Bad Request | 400 - Invalid role                                             | Passed |
+
+### Evidence
+
+Screenshots are stored in the `evidence/` folder:
+
+- `02-post-create-stock.png`
+- `05-validation-error.png`
+
+Additional test responses were verified in Thunder Client.
 
 ## 12. Data Validation Rules
 
@@ -268,12 +278,23 @@ Actual observed results will be recorded after executing the test cases.
 
 ## 13. Original-to-Output Workflow
 
-1. The original practice-data.csv file is stored in the data/original folder.
-2. A separate working copy is stored in the data/working folder.
-3. The original dataset is preserved without modification.
-4. API specifications are documented in this API contract.
-5. Validation tests will be executed against the implemented API.
-6. Actual results and supporting evidence will be documented after testing.
+1. The supplied `practice-data.csv` was preserved in `data/original/`.
+2. A separate working copy was created in `data/working/`.
+3. The Node.js and Express application reads stock records from the working CSV file.
+4. The GET endpoint retrieves stock records and supports filtering by SKU.
+5. The POST endpoint validates and appends new stock records.
+6. The PATCH endpoint updates an existing stock record.
+7. The DELETE endpoint removes an existing stock record.
+8. Validation cases were tested using Thunder Client.
+9. Test screenshots were saved in the `evidence/` folder.
+10. Project files and evidence were committed and pushed to GitHub.
+
+### Data Handling Notes
+
+- Original input data is preserved separately.
+- Synthetic test records were used for API testing.
+- Repeated SKU values are allowed because SKU is not unique in the supplied dataset.
+- A generated `stockId` is used to identify individual records.
 
 ## 14. Setup and Reproducibility
 
