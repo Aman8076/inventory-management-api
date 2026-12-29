@@ -43,4 +43,4 @@
 - Observed Status: 400 Bad Request
 - Observed Result: Invalid role.
 - Status: Passed
-- Evidence: Thunder Client response verified.
+- Evidence: `evidence/06-validation-negative-quantity.png`

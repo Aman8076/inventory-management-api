@@ -262,8 +262,8 @@ Screenshots are stored in the `evidence/` folder:
 
 - `02-post-create-stock.png`
 - `05-validation-error.png`
-
-Additional test responses were verified in Thunder Client.
+- `06-validation-negative-quantity.png` — Negative quantity validation
+  Additional test responses were verified in Thunder Client.
 
 ## 12. Data Validation Rules
 
